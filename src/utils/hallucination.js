@@ -12,6 +12,9 @@ const HARD_PATTERNS = [
   /amara\.org/i,
   /優優獨播劇場|明鏡.*欄目/,
   /下期再(見|见)/,
+  // 英文字幕套語：模型偶爾在靜音時輸出英文影片結尾
+  /thanks? (you )?for watching/i,
+  /please (like and )?subscribe/i,
 ];
 
 // 注意：provider 已先做簡轉繁，以下比對以繁體為主；簡體樣式僅為保險
