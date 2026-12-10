@@ -7,6 +7,7 @@ import { formatOffset, formatDateTime } from '../utils/time.js';
  */
 export function formatTranscript(session, providerName) {
   const participants = [...new Set(session.segments.map((s) => s.displayName))];
+  const failedCount = session.segments.filter((s) => s.error).length;
 
   const lines = [
     '# 語音逐字稿',
@@ -16,6 +17,7 @@ export function formatTranscript(session, providerName) {
     `- 結束時間：${formatDateTime(session.endedAt)}`,
     `- 參與者：${participants.length > 0 ? participants.join('、') : '（無人發言）'}`,
     `- 辨識引擎：${providerName}`,
+    `- 段落：共 ${session.segments.length} 段，辨識失敗 ${failedCount} 段`,
     '',
     '---',
     '',
