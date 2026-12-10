@@ -91,8 +91,10 @@ async function handleStop(interaction) {
   const attachment = new AttachmentBuilder(Buffer.from(transcript, 'utf8'), {
     name: filename,
   });
+  // 與逐字稿標頭「參與者」同一個算法：以段落的 displayName 去重
+  const speakerCount = new Set(session.segments.map((s) => s.displayName)).size;
   const payload = {
-    content: `⏹️ 錄音結束，共 ${session.segments.length} 段發言，逐字稿如下：`,
+    content: `⏹️ 錄音結束，共 ${session.segments.length} 段發言、${speakerCount} 人發言，逐字稿如下：`,
     files: [attachment],
   };
   // 辨識若拖超過 15 分鐘，interaction token 會失效，改用頻道訊息送出
