@@ -1,4 +1,5 @@
 import { formatOffset, formatDateTime } from '../utils/time.js';
+import { speakersOf } from './speakers.js';
 
 /**
  * 將錄音結果整理成固定格式的 Markdown 逐字稿。
@@ -6,7 +7,7 @@ import { formatOffset, formatDateTime } from '../utils/time.js';
  * @param {string} providerName
  */
 export function formatTranscript(session, providerName) {
-  const participants = [...new Set(session.segments.map((s) => s.displayName))];
+  const participants = speakersOf(session.segments);
 
   const lines = [
     '# 語音逐字稿',

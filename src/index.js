@@ -11,6 +11,7 @@ import { createSttProvider } from './stt/index.js';
 import { SessionManager } from './recorder/SessionManager.js';
 import { formatTranscript } from './transcript/formatter.js';
 import { formatOffset, formatFileTimestamp } from './utils/time.js';
+import { speakersOf } from './transcript/speakers.js';
 
 assertConfig();
 
@@ -118,7 +119,7 @@ async function handleStatus(interaction) {
       `🔴 錄音中（${session.voiceChannel.name}）\n` +
       `已錄製：${elapsed}\n` +
       `已收到段落：${session.segments.length}（辨識中：${session.activeUsers.size} 人發言中）\n` +
-      `已發言人數：${new Set(session.segments.map((s) => s.displayName)).size} 人`,
+      `已發言人數：${speakersOf(session.segments).length} 人`,
     flags: MessageFlags.Ephemeral,
   });
 }
