@@ -44,6 +44,9 @@ client.on('interactionCreate', async (interaction) => {
   }
 });
 
+/** 沒有進行中的錄音時，/record status 與 /record stop 只給執行者看的提示 */
+const NO_SESSION_HINT = '目前沒有進行中的錄音。用 /record start 開始錄音（記得先加入語音頻道）。';
+
 async function handleStart(interaction) {
   const voiceChannel = interaction.member?.voice?.channel;
   if (!voiceChannel) {
@@ -62,6 +65,10 @@ async function handleStart(interaction) {
 }
 
 async function handleStop(interaction) {
+  if (!sessions.get(interaction.guildId)) {
+    await interaction.reply({ content: NO_SESSION_HINT, flags: MessageFlags.Ephemeral });
+    return;
+  }
   await interaction.deferReply();
   // 立即停止擷取並離開頻道；辨識在錄音期間已即時排隊進行
   const session = sessions.stop(interaction.guildId);
@@ -107,7 +114,7 @@ async function handleStatus(interaction) {
   const session = sessions.get(interaction.guildId);
   if (!session) {
     await interaction.reply({
-      content: '目前沒有進行中的錄音',
+      content: NO_SESSION_HINT,
       flags: MessageFlags.Ephemeral,
     });
     return;
