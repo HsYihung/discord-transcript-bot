@@ -57,7 +57,7 @@ async function handleStart(interaction) {
   await interaction.deferReply();
   await sessions.start(voiceChannel);
   await interaction.editReply(
-    `🔴 開始錄音「${voiceChannel.name}」，使用 /record stop 結束並產生逐字稿。`,
+    `🔴 開始錄音「${voiceChannel.name}」，使用 /record stop 結束並產生逐字稿；錄音中可用 /record status 查看進度。`,
   );
 }
 
