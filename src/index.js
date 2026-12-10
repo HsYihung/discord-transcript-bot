@@ -10,7 +10,7 @@ import { config, assertConfig } from './config.js';
 import { createSttProvider } from './stt/index.js';
 import { SessionManager } from './recorder/SessionManager.js';
 import { formatTranscript } from './transcript/formatter.js';
-import { formatOffset, formatFileTimestamp, formatDateTime } from './utils/time.js';
+import { formatOffset, formatFileTimestamp, formatDateTime, formatUtcOffset } from './utils/time.js';
 
 assertConfig();
 
@@ -116,7 +116,7 @@ async function handleStatus(interaction) {
   await interaction.reply({
     content:
       `🔴 錄音中（${session.voiceChannel.name}）\n` +
-      `開始時間：${formatDateTime(session.startedAt)}\n` +
+      `開始時間：${formatDateTime(session.startedAt)}（${formatUtcOffset(session.startedAt)}）\n` +
       `已錄製：${elapsed}\n` +
       `已收到段落：${session.segments.length}（辨識中：${session.activeUsers.size} 人發言中）`,
     flags: MessageFlags.Ephemeral,

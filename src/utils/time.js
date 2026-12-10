@@ -24,3 +24,13 @@ export function formatFileTimestamp(date) {
     `-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`
   );
 }
+
+/** Date → 該時刻的本地時區位移，例如 UTC+8、UTC-5:30 */
+export function formatUtcOffset(date) {
+  const offsetMin = -date.getTimezoneOffset();
+  const sign = offsetMin < 0 ? '-' : '+';
+  const abs = Math.abs(offsetMin);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `UTC${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
+}
