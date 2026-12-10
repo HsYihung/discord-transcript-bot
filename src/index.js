@@ -92,7 +92,7 @@ async function handleStop(interaction) {
     name: filename,
   });
   const payload = {
-    content: `⏹️ 錄音結束，共 ${session.segments.length} 段發言，逐字稿如下：`,
+    content: `⏹️ 錄音結束（錄音時長 ${formatOffset(Date.now() - session.startedAt.getTime())}），共 ${session.segments.length} 段發言，逐字稿如下：`,
     files: [attachment],
   };
   // 辨識若拖超過 15 分鐘，interaction token 會失效，改用頻道訊息送出
