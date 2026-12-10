@@ -107,7 +107,7 @@ async function handleStatus(interaction) {
   const session = sessions.get(interaction.guildId);
   if (!session) {
     await interaction.reply({
-      content: '目前沒有進行中的錄音',
+      content: '目前沒有進行中的錄音，先加入語音頻道再用 /record start 開始錄音。',
       flags: MessageFlags.Ephemeral,
     });
     return;
