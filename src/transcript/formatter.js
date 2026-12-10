@@ -14,6 +14,7 @@ export function formatTranscript(session, providerName) {
     `- 頻道：${session.voiceChannel.name}`,
     `- 開始時間：${formatDateTime(session.startedAt)}`,
     `- 結束時間：${formatDateTime(session.endedAt)}`,
+    `- 錄音長度：${formatOffset(session.endedAt - session.startedAt)}`,
     `- 參與者：${participants.length > 0 ? participants.join('、') : '（無人發言）'}`,
     `- 辨識引擎：${providerName}`,
     '',
