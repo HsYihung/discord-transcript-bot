@@ -35,7 +35,7 @@ client.on('interactionCreate', async (interaction) => {
     else if (sub === 'status') await handleStatus(interaction);
   } catch (err) {
     console.error('[command] 執行失敗:', err);
-    const payload = { content: `發生錯誤：${err.message}` };
+    const payload = { content: `⚠️ 發生錯誤：${err.message}，請稍後再試` };
     if (interaction.deferred || interaction.replied) {
       await interaction.editReply(payload).catch(() => {});
     } else {
