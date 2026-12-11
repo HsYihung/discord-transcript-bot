@@ -57,7 +57,7 @@ async function handleStart(interaction) {
   await interaction.deferReply();
   await sessions.start(voiceChannel);
   await interaction.editReply(
-    `🔴 開始錄音「${voiceChannel.name}」，使用 /record stop 結束並產生逐字稿。`,
+    `🔴 開始錄音「${voiceChannel.name}」（開始時間 ${new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", hour12: false })}，台北時間），使用 /record stop 結束並產生逐字稿。`,
   );
 }
 
