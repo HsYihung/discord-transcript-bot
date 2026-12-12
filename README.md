@@ -142,3 +142,4 @@ local-asr/
 - 每位使用者的音訊是分開擷取的，多人同時說話會各自產生段落，逐字稿依開始時間排序。
 - 一個 bot token 同一時間只能有一個程式使用——與其他 bot 共用 token 會導致 slash command 互動被隨機搶走。
 - `@discordjs/voice` 需 0.18+（DAVE 語音加密協定），本專案鎖定 0.19。
+
