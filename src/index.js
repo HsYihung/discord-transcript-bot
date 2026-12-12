@@ -11,6 +11,11 @@ import { createSttProvider } from './stt/index.js';
 import { SessionManager } from './recorder/SessionManager.js';
 import { formatTranscript } from './transcript/formatter.js';
 import { formatOffset, formatFileTimestamp } from './utils/time.js';
+import {
+  DEFAULT_RECENT_COUNT,
+  formatRecentReply,
+  listRecentTranscripts,
+} from './transcript/recent.js';
 
 assertConfig();
 
@@ -33,6 +38,7 @@ client.on('interactionCreate', async (interaction) => {
     if (sub === 'start') await handleStart(interaction);
     else if (sub === 'stop') await handleStop(interaction);
     else if (sub === 'status') await handleStatus(interaction);
+    else if (sub === 'recent') await handleRecent(interaction);
   } catch (err) {
     console.error('[command] 執行失敗:', err);
     const payload = { content: `發生錯誤：${err.message}` };
@@ -118,6 +124,16 @@ async function handleStatus(interaction) {
       `🔴 錄音中（${session.voiceChannel.name}）\n` +
       `已錄製：${elapsed}\n` +
       `已收到段落：${session.segments.length}（辨識中：${session.activeUsers.size} 人發言中）`,
+    flags: MessageFlags.Ephemeral,
+  });
+}
+
+async function handleRecent(interaction) {
+  // 範圍（1–10）由指令註冊擋住；沒填時列 5 份
+  const count = interaction.options.getInteger('count') ?? DEFAULT_RECENT_COUNT;
+  const transcripts = await listRecentTranscripts(path.resolve(config.transcriptDir), count);
+  await interaction.reply({
+    content: formatRecentReply(transcripts),
     flags: MessageFlags.Ephemeral,
   });
 }

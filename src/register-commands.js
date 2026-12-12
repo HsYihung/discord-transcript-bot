@@ -1,5 +1,9 @@
 import { REST, Routes, SlashCommandBuilder } from 'discord.js';
 import { config, assertConfig } from './config.js';
+import {
+  MAX_RECENT_COUNT,
+  MIN_RECENT_COUNT,
+} from './transcript/recent.js';
 
 const commands = [
   new SlashCommandBuilder()
@@ -13,6 +17,18 @@ const commands = [
     )
     .addSubcommand((sub) =>
       sub.setName('status').setDescription('查看目前錄音狀態'),
+    )
+    .addSubcommand((sub) =>
+      sub
+        .setName('recent')
+        .setDescription('查看最近的逐字稿')
+        .addIntegerOption((opt) =>
+          opt
+            .setName('count')
+            .setDescription('要列幾份（1–10，預設 5）')
+            .setMinValue(MIN_RECENT_COUNT)
+            .setMaxValue(MAX_RECENT_COUNT),
+        ),
     )
     .toJSON(),
 ];
