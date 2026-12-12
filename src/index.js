@@ -117,7 +117,8 @@ async function handleStatus(interaction) {
     content:
       `🔴 錄音中（${session.voiceChannel.name}）\n` +
       `已錄製：${elapsed}\n` +
-      `已收到段落：${session.segments.length}（辨識中：${session.activeUsers.size} 人發言中）`,
+      `已收到段落：${session.segments.length}（辨識中：${session.activeUsers.size} 人發言中）\n` +
+      `辨識進度：${session.doneCount}/${session.sttJobs.length} 批`,
     flags: MessageFlags.Ephemeral,
   });
 }
