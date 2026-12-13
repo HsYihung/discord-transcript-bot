@@ -144,3 +144,4 @@ local-asr/
 - `@discordjs/voice` 需 0.18+（DAVE 語音加密協定），本專案鎖定 0.19。
 
 <!-- T2R-15 實測（task 01a26e92-a8b5-7340-a331-34ee64fa5f6a） -->
+
